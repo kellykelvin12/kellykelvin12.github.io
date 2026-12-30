@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sally Enterprises | Free WhatsApp AI Auto Replier for Windows</title>
-<meta name="description" content="Draft and review WhatsApp replies on Windows with Sally. Free download, local Ollama setup, Kiswahili and Sheng tips, and a step-by-step walkthrough.">
+<title>Sally Enterprises | Sally Local Drive &amp; WhatsApp AI Auto Replier</title>
+<meta name="description" content="Draft and review WhatsApp replies on Windows with Sally. Download Sally Local Drive to back up Android photos, videos and files to your Windows PC.">
 <link rel="canonical" href="https://kellykelvin12.github.io/">
 <meta name="google-adsense-account" content="ca-pub-5158221500765688">
 <link rel="icon" href="sally.png">
@@ -12,8 +12,20 @@ section:not(.hero),footer{padding:62px 0;border-top:1px solid var(--line)}video,
 @media(max-width:870px){.hero,.pair{grid-template-columns:100%;gap:30px}.hero{padding:48px 0}.hero aside{padding:4px 0}.links{gap:14px}nav{gap:14px}section:not(.hero),footer{padding:40px 0}.gallery{gap:14px}.preview{padding:16px}.hero aside:before{inset:-5%}.panel{padding:18px}.actions{gap:12px}th,td{font-size:14px;padding:10px 5px}}
 @media(max-width:550px){.gallery{grid-template-columns:1fr}.links a:last-child{border:0;padding:0}nav .links{width:100%;justify-content:space-between}.actions .button{width:100%;justify-content:center}.actions button{width:100%;justify-content:center}.lead{font-size:17px}.preview{font-size:15px}h1{font-size:45px}.brand img{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(min-width:1000px){#ollama .pair{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}#ollama article{display:flex;flex-direction:column}#ollama article p{flex:1}#ollama .line{gap:8px}}@media(max-width:999px){#ollama .pair{grid-template-columns:1fr;gap:18px}}</style></head>
-<body><nav><a class="brand" href="#home"><img alt="" width="58" height="58" src="sally.png">Sally Enterprises</a><div class="links"><a href="#demo">Demo</a><a href="#setup">Setup</a><a href="#guides">Guides</a><a href="#support">Donate</a><a href="#download">Download ↓</a></div></nav>
+@media(min-width:1000px){#ollama .pair{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}#ollama article{display:flex;flex-direction:column}#ollama article p{flex:1}#ollama .line{gap:8px}}@media(max-width:999px){#ollama .pair{grid-template-columns:1fr;gap:18px}}
+#local-drive .drive-heading{display:flex;align-items:center;gap:18px}
+#local-drive img{width:clamp(58px,7vw,86px);height:auto;border-radius:24%}
+#local-drive h2{margin:0}
+#local-drive p{margin-top:16px}
+#local-drive .drive-files{display:grid;gap:14px;min-width:0}
+#local-drive .button{justify-content:space-between;line-height:1.4;padding:17px 20px}
+#local-drive .button span{font-size:13px;white-space:nowrap}
+#local-drive .button + .button{background:#102838;border-color:#357383;color:var(--ice);box-shadow:none}
+#local-drive .drive-more{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+#local-drive .note{margin:0}
+@media(max-width:550px){nav .links{display:grid;grid-template-columns:repeat(3,auto);gap:10px 6px}#local-drive .button{padding:14px 12px}#local-drive .drive-heading{gap:12px}#local-drive .button span{white-space:normal}}
+</style></head>
+<body><nav><a class="brand" href="#home"><img alt="" width="58" height="58" src="sally.png">Sally Enterprises</a><div class="links"><a href="#local-drive">Sally Local Drive</a><a href="#demo">Demo</a><a href="#setup">Setup</a><a href="#guides">Guides</a><a href="#support">Donate</a><a href="#download">Auto Replier ↓</a></div></nav>
 <style>
 nav .links{flex-wrap:wrap} .directory{display:flex;gap:12px 24px;flex-wrap:wrap;padding:18px 0;border-top:1px solid #244452}
 #guides article,#support article{min-width:0}summary{cursor:pointer}#support strong{color:#82f3ff}
@@ -29,6 +41,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #80
 </div><aside><div class="preview"><div class="line"><strong><span class="avatar">M</span>Maya</strong><span>Example conversation</span></div>
 <div style="height:12px"></div><div class="bubble">How much is the blue hoodie?</div><div class="bubble">Do you have medium?</div><div class="bubble">And local delivery?</div>
 <div class="bubble draft"><small>✧ &nbsp; Sally’s draft</small>Yes, we have medium! The hoodie is $20 and local delivery is $3. Want me to set one aside?</div><p class="meta">Based on sample shop details · Awaiting approval</p></div></aside></section>
+<section id="local-drive" class="pair" aria-labelledby="drive-title">
+<div>
+<div class="drive-heading"><img src="local-drive.png" width="86" height="86" alt=""><div><small>Android + Windows</small><h2 id="drive-title">Sally Local Drive</h2></div></div>
+<p class="lead">Back up your phone to your own PC.</p>
+<p>Save photos, videos and files automatically over Wi-Fi. Browse your library on Android and restore individual files or whole folders. No cloud account required.</p>
+<p>Install the receiver on your Windows PC and the app on your Android phone. Connect both to home Wi-Fi and pair them with a six-character code.</p>
+</div>
+<div class="panel drive-files">
+<small>Free downloads</small>
+<a class="button" href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest/download/Sally-Local-Drive.exe">Download for Windows <span>EXE ↓</span></a>
+<a class="button" href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest/download/Sally-Local-Drive.apk">Download for Android <span>APK ↓</span></a>
+<p class="note">The 64-bit Windows receiver is unsigned. The Android APK is a debug build.</p>
+<div class="drive-more"><a href="https://github.com/kellykelvin12/Sally-Local-Drive#readme">Setup guide</a><a href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest/download/SHA256SUMS.txt">Checksums</a><a href="https://github.com/kellykelvin12/Sally-Local-Drive">Source code</a></div>
+</div>
+</section>
 <div class="directory"><a href="#ollama">AI models</a><a href="#guides">Tutorials</a><a href="#help">FAQ</a><a href="#about">About &amp; contact</a><a href="#policy">Privacy</a></div>
 <section id="ollama"><small>Local AI for Windows</small>
 <h2>Get Ollama and one model.</h2>
