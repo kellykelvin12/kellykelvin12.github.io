@@ -49,10 +49,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #80
 <p>Install the receiver on your Windows PC and the app on your Android phone. Connect both to home Wi-Fi and pair them with a six-character code.</p>
 </div>
 <div class="panel drive-files">
-<small>Free downloads</small>
+<small>Free downloads · <a id="drive-release" href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest">Latest release</a></small>
 <a class="button" href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest/download/Sally-Local-Drive.exe">Download for Windows <span>EXE ↓</span></a>
 <a class="button" href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest/download/Sally-Local-Drive.apk">Download for Android <span>APK ↓</span></a>
-<p class="note">The 64-bit Windows receiver is unsigned. The Android APK is a debug build.</p>
+<p class="note">Update both devices for local playback, backup indicators and recoverable Trash. The 64-bit Windows receiver is unsigned. The Android APK is a debug build.</p>
 <div class="drive-more"><a href="https://github.com/kellykelvin12/Sally-Local-Drive#readme">Setup guide</a><a href="https://github.com/kellykelvin12/Sally-Local-Drive/releases/latest/download/SHA256SUMS.txt">Checksums</a><a href="https://github.com/kellykelvin12/Sally-Local-Drive">Source code</a></div>
 </div>
 </section>
@@ -115,6 +115,17 @@ try{await navigator.clipboard.writeText(code);button.textContent='Copied'}catch{
 });
 const byId=id=>document.getElementById(id);
 byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(byId('hash').textContent);byId('copy').textContent='Copied'}catch{byId('copy').textContent='Select the checksum above to copy'}};
+// Keep direct latest links available even when the GitHub API is offline.
+fetch('https://api.github.com/repos/kellykelvin12/Sally-Local-Drive/releases/latest',{credentials:'omit',cache:'no-store'})
+  .then(response=>response.json()).then(release=>{
+    const tag=release.tag_name;
+    if(!/^v\d+\.\d+\.\d+$/.test(tag)||release.draft||release.prerelease)return;
+    const links=[...document.querySelectorAll('#local-drive a[href*="/latest/download/"]')];
+    if(!links.every(link=>release.assets?.some(asset=>asset.name===link.href.split('/').pop()&&asset.state==='uploaded')))return;
+    for(const link of links)link.href=link.href.replace('/latest/download/','/download/'+tag+'/');
+    byId('drive-release').textContent=tag;
+    byId('drive-release').href='https://github.com/kellykelvin12/Sally-Local-Drive/releases/tag/'+tag;
+  }).catch(()=>{});
 fetch('https://api.github.com/repos/kellykelvin12/Sally-AI-Auto-Replier/releases/latest',{credentials:'omit'}).then(r=>r.json()).then(r=>{
 const a=r.assets?.find(x=>x.name==='SallyCustomer.exe'&&x.state==='uploaded');
 if(!a||!/^v\d+\.\d+\.\d+$/.test(r.tag_name))throw Error('Feed unavailable');
